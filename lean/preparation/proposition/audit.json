@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The proposition includes equal or unequal dimensions and pure or mixed states.",
+      "clause": "local-dimensions-and-state",
+      "conclusion": "Both correlations take this same ρ on the same ordered tensor-product factors.",
+      "definitions": "The product of the two finite basis index sets is a basis of the tensor product. PosSemidef and trace one give precisely a density matrix on that space.",
+      "dependencies": "Mathlib matrices, positive semidefiniteness, trace and finite products.",
+      "hypotheses": "Each dimension is at least two. Positivity and trace one are the complete state assumptions.",
+      "nonvacuity": "The maximally mixed density matrix is admissible for every pair of dimensions.",
+      "quantifiers": "Both natural dimensions vary independently. The universal state quantifier ranges over all density matrices in the indicated tensor product.",
+      "scope_and_credit": "Armin Tavakoli and Simon Morelli, arXiv:2402.09972v2. Sections II.A and III.D, with Conjecture 1 on p. 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal overlaps are fixed by unit norm. All enumerations of the d² effects are allowed.",
+      "clause": "local-sic-families",
+      "conclusion": "Scaling by 1/d gives the POVM effects used in the SIC table.",
+      "definitions": "There are d² unit vectors, with each effect equal to its rank-one projector divided by d.",
+      "dependencies": "Mathlib finite vectors, complex norm, outer products and scalar multiplication.",
+      "hypotheses": "Unit norm and the squared off-diagonal overlaps force completeness. The d² projectors span matrix space by their invertible trace Gram matrix. Their sum pairs with each projector as d times the identity does, so their sum is d times the identity.",
+      "nonvacuity": "The four qubit tetrahedron projectors give a SIC at d=2.",
+      "quantifiers": "SA and SB range independently over all local SIC families. The overlap condition is imposed on every pair of distinct indices.",
+      "scope_and_credit": "Armin Tavakoli and Simon Morelli, arXiv:2402.09972v2. Section II.B, Eq. (6), and Section III.A, Eq. (8).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All complete MUB choices are allowed in each dimension.",
+      "clause": "complete-local-mubs",
+      "conclusion": "Use the rank-one projectors indexed by basis and outcome in the MUB table.",
+      "definitions": "The d+1 unitary matrices represent the d+1 orthonormal bases by columns. Their adjoint products give the inner products and the column outer products give the projectors.",
+      "dependencies": "Mathlib unitary group, conjugate transpose, complex norms and vector outer products.",
+      "hypotheses": "Unitarity gives the within-basis orthonormality condition. Squared cross-basis overlaps are 1/d.",
+      "nonvacuity": "The eigenbases of the three Pauli matrices give a complete family at d=2.",
+      "quantifiers": "MA and MB range independently over all complete families. Every pair of distinct bases and every pair of columns are tested.",
+      "scope_and_credit": "Armin Tavakoli and Simon Morelli, arXiv:2402.09972v2. Section II.B, Eq. (7), and Section III.B, Eq. (18).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rectangular tables are retained. Swapping outcome and basis order in an index just permutes rows or columns and preserves singular values.",
+      "clause": "born-correlation-tables",
+      "conclusion": "P has d_A² by d_B² entries. Q has d_A(d_A+1) by d_B(d_B+1) entries.",
+      "definitions": "Both entries are traces of ρ times the Kronecker product of the two effects. For Q these are projectors conditioned on the basis pair, with unit weight for that pair.",
+      "dependencies": "Mathlib finite matrix construction, trace, multiplication and Kronecker product.",
+      "hypotheses": "The dimensions and the selected measurements come from the respective sides of the same state.",
+      "nonvacuity": "At local dimensions 2 and 2 a qubit SIC and three Pauli bases give a 4×4 table P and a 6×6 table Q.",
+      "quantifiers": "Every local outcome pair in P and every pair of basis-outcome labels in Q each give one matrix entry.",
+      "scope_and_credit": "Armin Tavakoli and Simon Morelli, arXiv:2402.09972v2. Section III.A, Eq. (8), and Section III.B, Eq. (18).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank deficiency contributes only zero terms to the trace.",
+      "clause": "trace-norm-and-scale",
+      "conclusion": "The multiplier is √(d_A(d_A+1))√(d_B(d_B+1)).",
+      "definitions": "Aᴴ A is positive semidefinite. Its positive square root has the singular values of A as eigenvalues, including any padding zeros. Its trace is real.",
+      "dependencies": "Mathlib continuous functional calculus, positive semidefinite order, matrix trace and Real.sqrt.",
+      "hypotheses": "The independent dimension hypotheses make both real square-root factors positive.",
+      "nonvacuity": "For d_A=d_B=2, both square-root factors are √6 and their product is 6.",
+      "quantifiers": "The norm definition applies to either rectangular table and the scale depends only on d_A and d_B.",
+      "scope_and_credit": "Armin Tavakoli and Simon Morelli, arXiv:2402.09972v2. Section II.A, definition after Eq. (5), and Section III.A, Result 1, Eq. (9) and its scaling factor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same pointwise equality applies at equality in either threshold and to arbitrary mixed states.",
+      "clause": "equality-and-criteria",
+      "conclusion": "Multiplication by positive K gives ‖P‖tr ≤ (1+r)/K iff ‖Q‖tr ≤ 1+r at every Schmidt-number threshold r.",
+      "definitions": "The right side is the scale K times the SIC correlation trace norm. The left side is the complete-MUB correlation trace norm.",
+      "dependencies": "The target uses Mathlib only. The reviewed solution uses the fixed TrureTuring declaration D5.S3.QuantumBounds.SicMubCorrelationTraceNormEquality.result.",
+      "hypotheses": "Existence is represented by supplying the families. Their dimensions and overlap conditions are the only measurement restrictions.",
+      "nonvacuity": "The qubit maximally mixed state gives constant P and Q with trace norms 1/4 and 3/2, whose ratio is 6.",
+      "quantifiers": "The equality holds pointwise for all allowed dimensions, four measurement families and bipartite density matrices.",
+      "scope_and_credit": "Armin Tavakoli and Simon Morelli, arXiv:2402.09972v2. Section III.D, Conjecture 1, p. 6. Results 1 and 2 give Eqs. (9) and (19).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6f5d227681f2cd9867d6c5919b40c95e5c2bdc9ad43dd1af8b0693bb3a2edab6",
+  "repository": "lean4human/L4H-20261208-105054-5C7F-TavakoliMorelliSICMUBTraceNormEquality",
+  "reviewer_operation": "site-review-pgn06i08wFKEtz72iV4HK3voE2-AG16mNVbKT95kR4g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the frozen manuscript and Target.lean against the paper at arXiv:2402.09972v2, checked the same conjecture in v1, and confirmed the authors against the journal metadata. The two local dimensions, the four independent measurement choices, the state conditions, the two rectangular tables and the positive multiplier all agree with the numbered conjecture and its defining equations. SIC completeness follows from the trace Gram matrix of the specified projectors. Eq. (19) and Eq. (9) are equivalent by the pointwise equality and K>0. The source discusses Appendix B as a distinct question about local operations and supplies a counterexample. The frozen Mathlib-only target was elaborated independently.",
+  "source_digest": "670a1eabc10308067db848d2801fbba6c856073e0df96b4f45a787b44ddbe43c",
+  "target_id": "proposition"
+}
