@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-105054-5C7F-TavakoliMorelliSICMUBTraceNormEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d_A,d_B\\geq 2$ be independent integers, possibly unequal, and let $\\rho_{AB}\\succeq 0$ with $\\operatorname{tr}(\\rho_{AB})=1$ on $\\mathbb C^{d_A}\\otimes\\mathbb C^{d_B}$. Assume both kinds of measurement exist in each dimension, and choose a local SIC and a complete set of MUBs arbitrarily on each side.\n\nIn dimension $d$, a symmetric informationally complete (SIC) measurement has $d^2$ effects built from unit vectors $\\psi_i$ satisfying\n$$\nE_i=\\frac{1}{d}|\\psi_i\\rangle\\langle\\psi_i|,\\qquad |\\langle\\psi_i,\\psi_j\\rangle|^2=\\frac{1}{d+1}\\quad(i\\ne j).\n$$\nThe effects sum to the identity. A complete set of mutually unbiased bases (MUBs) consists of $d+1$ orthonormal bases $\\{g_a^\\ell\\}_{a=1}^d$ with rank-one projectors and cross-basis overlaps given by\n$$\nG_{\\ell a}=|g_a^\\ell\\rangle\\langle g_a^\\ell|,\\qquad |\\langle g_a^\\ell,g_b^k\\rangle|^2=\\frac{1}{d}\\quad(\\ell\\ne k).\n$$\n\nFor the chosen families on $A$ and $B$, form the rectangular joint-outcome tables\n$$\nP_{ij}=\\operatorname{tr}\\bigl(\\rho_{AB}(E_i^A\\otimes E_j^B)\\bigr),\\qquad Q_{(\\ell,a),(k,b)}=\\operatorname{tr}\\bigl(\\rho_{AB}(G_{\\ell a}^A\\otimes G_{kb}^B)\\bigr).\n$$\nHere $P$ is $d_A^2\\times d_B^2$ and $Q$ is $d_A(d_A+1)\\times d_B(d_B+1)$. Each entry of $Q$ is conditional on the corresponding basis pair. The trace norm $\\|X\\|_{\\mathrm{tr}}$ is the sum of the singular values of $X$. Set\n$$\nK=\\sqrt{d_A(d_A+1)}\\sqrt{d_B(d_B+1)}.\n$$\n\nDoes\n$$\n\\|Q\\|_{\\mathrm{tr}}=K\\|P\\|_{\\mathrm{tr}}\n$$\nhold for every such state and every choice of the four local families?",
+          "title": "Tavakoli–Morelli Conjecture 1 on trace norms for symmetric informationally complete measurements and complete mutually unbiased bases",
+          "value": "Since $K>0$, the equality makes the bounds $\\|P\\|_{\\mathrm{tr}}\\leq (1+r)/K$ from Result 1 and $\\|Q\\|_{\\mathrm{tr}}\\leq 1+r$ from Result 2 equivalent. For each positive integer Schmidt-number threshold $r$, the two tests therefore detect exactly the same states when both kinds of measurement exist on each side."
+        },
+        "zh": {
+          "statement": "设 $d_A,d_B\\geq 2$ 为分别取值的整数，允许两者不同。设 $\\rho_{AB}\\succeq 0$ 且 $\\operatorname{tr}(\\rho_{AB})=1$，作用在 $\\mathbb C^{d_A}\\otimes\\mathbb C^{d_B}$ 上。假设每个局部维数都存在一个 SIC 和一套完备 MUB，并在两侧分别任意选取这两族测量。\n\n在维数 $d$ 中，对称信息完备（SIC）测量的 $d^2$ 个效应由单位向量 $\\psi_i$ 给出，满足\n$$\nE_i=\\frac{1}{d}|\\psi_i\\rangle\\langle\\psi_i|,\\qquad |\\langle\\psi_i,\\psi_j\\rangle|^2=\\frac{1}{d+1}\\quad(i\\ne j).\n$$\n这些效应之和为恒等算符。一套完备互无偏基（MUB）包含 $d+1$ 组标准正交基 $\\{g_a^\\ell\\}_{a=1}^d$，其秩一投影及跨基重叠满足\n$$\nG_{\\ell a}=|g_a^\\ell\\rangle\\langle g_a^\\ell|,\\qquad |\\langle g_a^\\ell,g_b^k\\rangle|^2=\\frac{1}{d}\\quad(\\ell\\ne k).\n$$\n\n用 $A$ 与 $B$ 上所选的测量构造矩形联合结果表\n$$\nP_{ij}=\\operatorname{tr}\\bigl(\\rho_{AB}(E_i^A\\otimes E_j^B)\\bigr),\\qquad Q_{(\\ell,a),(k,b)}=\\operatorname{tr}\\bigl(\\rho_{AB}(G_{\\ell a}^A\\otimes G_{kb}^B)\\bigr).\n$$\n其中 $P$ 的大小是 $d_A^2\\times d_B^2$，$Q$ 的大小是 $d_A(d_A+1)\\times d_B(d_B+1)$。$Q$ 的每一项均为在对应的基对下取得该结果的条件概率。迹范数 $\\|X\\|_{\\mathrm{tr}}$ 是矩阵 $X$ 的奇异值之和。令\n$$\nK=\\sqrt{d_A(d_A+1)}\\sqrt{d_B(d_B+1)}.\n$$\n\n对任意这样的状态和所选的四族局部测量，是否都有\n$$\n\\|Q\\|_{\\mathrm{tr}}=K\\|P\\|_{\\mathrm{tr}}\n$$\n？",
+          "title": "Tavakoli–Morelli 猜想 1：对称信息完备测量与完备互无偏基的相关矩阵迹范数",
+          "value": "由于 $K>0$，该等式使结果 1 的上界 $\\|P\\|_{\\mathrm{tr}}\\leq (1+r)/K$ 与结果 2 的上界 $\\|Q\\|_{\\mathrm{tr}}\\leq 1+r$ 等价。只要两侧都存在这两类测量，对任意正整数施密特数阈值 $r$，两种判据检出的状态完全相同。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Armin Tavakoli",
+          "Simon Morelli"
+        ],
+        "locator": "Section III.D, Conjecture 1, printed and PDF p. 6.",
+        "path": "README.md",
+        "prior_credit": "Tavakoli and Morelli state Conjecture 1, prove Results 1 and 2, and prove the construction-dependent equivalence in Result 3. They report numerical checks in prime dimensions below 20. Their Appendix B gives a local-operation counterexample to monotonicity of the scaled norm. The TrureTuring development at commit 319003fd4fb142c40fd66dcc33ac1295944461b1 proves the conjectured equality for arbitrary states and measurement choices with independent local dimensions at least two, in D5.S3.QuantumBounds.SicMubCorrelationTraceNormEquality.result.",
+        "revision": "9cacb9d27de188f79917d0767d78664f11dac719",
+        "sha256": "670a1eabc10308067db848d2801fbba6c856073e0df96b4f45a787b44ddbe43c"
+      },
+      "state": "preparing",
+      "target_digest": "2c79d83291b0b539d1f0e4bb80fc3b05be54b363ae88999c91be06215f2e3721"
+    }
+  }
 }
