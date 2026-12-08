@@ -24,6 +24,30 @@
           "value": "由于 $K>0$，该等式使结果 1 的上界 $\\|P\\|_{\\mathrm{tr}}\\leq (1+r)/K$ 与结果 2 的上界 $\\|Q\\|_{\\mathrm{tr}}\\leq 1+r$ 等价。只要两侧都存在这两类测量，对任意正整数施密特数阈值 $r$，两种判据检出的状态完全相同。"
         }
       },
+      "review": {
+        "boundary_cases": "The dimensions may agree or differ. Pure and mixed states are both included. The stated SIC and MUB conventions apply in dimensions at least two.",
+        "correspondence": {
+          "conclusion": "The MUB table trace norm equals the SIC table trace norm multiplied by √(d_A(d_A+1))√(d_B(d_B+1)).",
+          "correspondence": "The Kronecker-product formulas implement the original outcome probabilities. The real trace of the positive square root of Aᴴ A gives the rectangular trace norm, and positive scaling yields equivalence of the two tests.",
+          "definitions": "The target models SIC effects and complete-MUB projectors on finite-dimensional complex Hilbert spaces, their two rectangular Born-rule tables, and the sum of singular values.",
+          "hypotheses": "Independent local dimensions at least two, a bipartite density matrix, and a SIC and a complete MUB family on each local space.",
+          "reviewer": "site-review-pgn06i08wFKEtz72iV4HK3voE2-AG16mNVbKT95kR4g",
+          "scope": "The whole numbered Conjecture 1. Conjectures 2 and 3 ask for different bounds in §V. Appendix B gives a local-measurement counterexample to monotonicity across the input state and its post-measurement branches.",
+          "source_statement": "Conjecture 1 in arXiv:2402.09972v2, §III.D, p. 6, with §II.B and Eqs. (8), (9), (18), and (19)."
+        },
+        "dependencies": "The frozen target imports Mathlib.Analysis.Matrix.Order and Mathlib.LinearAlgebra.Matrix.Kronecker.",
+        "domains": "Finite complex matrix spaces indexed by Fin d_A × Fin d_B for the state and by local outcome or basis-outcome labels for the tables.",
+        "evidence": {
+          "audit_sha256": "4355b713d671a2ce6f47ee5e58872af33ad5ca6f0d8f7de966a9a4afb6b8a08b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6f5d227681f2cd9867d6c5919b40c95e5c2bdc9ad43dd1af8b0693bb3a2edab6"
+        },
+        "nonvacuity": "The tetrahedral SIC and the three Pauli eigenbases on each qubit, together with any two-qubit density matrix, give admissible data.",
+        "preparer": "site-publication-9cacb9d27de188f79917d0767d78664f11dac719",
+        "reviewer": "site-review-pgn06i08wFKEtz72iV4HK3voE2-AG16mNVbKT95kR4g",
+        "source_sha256": "670a1eabc10308067db848d2801fbba6c856073e0df96b4f45a787b44ddbe43c",
+        "target_digest": "2c79d83291b0b539d1f0e4bb80fc3b05be54b363ae88999c91be06215f2e3721"
+      },
       "source": {
         "authors": [
           "Armin Tavakoli",
@@ -35,7 +59,7 @@
         "revision": "9cacb9d27de188f79917d0767d78664f11dac719",
         "sha256": "670a1eabc10308067db848d2801fbba6c856073e0df96b4f45a787b44ddbe43c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2c79d83291b0b539d1f0e4bb80fc3b05be54b363ae88999c91be06215f2e3721"
     }
   }

@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d_A,d_B\\geq 2$ be independent integers, possibly unequal",
+      "id": "local-dimensions-and-state",
+      "lean_fragment": "ρ.PosSemidef → ρ.trace = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a symmetric informationally complete (SIC) measurement has $d^2$ effects built from unit vectors",
+      "id": "local-sic-families",
+      "lean_fragment": "‖star (ψ i) ⬝ᵥ ψ j‖ ^ 2 = 1 / ((d : ℝ) + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A complete set of mutually unbiased bases (MUBs) consists of $d+1$ orthonormal bases",
+      "id": "complete-local-mubs",
+      "lean_fragment": "‖((U l).valᴴ * (U k).val) a b‖ ^ 2 = 1 / (d : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "form the rectangular joint-outcome tables",
+      "id": "born-correlation-tables",
+      "lean_fragment": "(ρ * (L4HSicMubMUBProjector MA p ⊗ₖ L4HSicMubMUBProjector MB q)).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The trace norm $\\|X\\|_{\\mathrm{tr}}$ is the sum of the singular values of $X$.",
+      "id": "trace-norm-and-scale",
+      "lean_fragment": "(CFC.sqrt (Aᴴ * A)).trace.re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\|Q\\|_{\\mathrm{tr}}=K\\|P\\|_{\\mathrm{tr}}",
+      "id": "equality-and-criteria",
+      "lean_fragment": "L4HSicMubTraceNorm (L4HSicMubMUBCorrelation ρ MA MB) =",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9cacb9d27de188f79917d0767d78664f11dac719",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for the full norm equality on the same state with arbitrary local SICs and complete sets of MUBs in independent local dimensions.",
+      "credit": "Armin Tavakoli and Simon Morelli posed Conjecture 1 in the 2024 preprint arXiv:2402.09972. Result 3 gives their construction-dependent case. The fixed TrureTuring declaration proves the full equality.",
+      "motivation": "The SIC and complete-MUB tests use different local measurements to detect Schmidt number. The conjectured identity equates their two detection thresholds.",
+      "statement": "Let $d_A,d_B\\geq 2$ be independent integers, possibly unequal, and let $\\rho_{AB}\\succeq 0$ with $\\operatorname{tr}(\\rho_{AB})=1$ on $\\mathbb C^{d_A}\\otimes\\mathbb C^{d_B}$. Assume both kinds of measurement exist in each dimension, and choose a local SIC and a complete set of MUBs arbitrarily on each side.\n\nIn dimension $d$, a symmetric informationally complete (SIC) measurement has $d^2$ effects built from unit vectors $\\psi_i$ satisfying\n$$\nE_i=\\frac{1}{d}|\\psi_i\\rangle\\langle\\psi_i|,\\qquad |\\langle\\psi_i,\\psi_j\\rangle|^2=\\frac{1}{d+1}\\quad(i\\ne j).\n$$\nThe effects sum to the identity. A complete set of mutually unbiased bases (MUBs) consists of $d+1$ orthonormal bases $\\{g_a^\\ell\\}_{a=1}^d$ with rank-one projectors and cross-basis overlaps given by\n$$\nG_{\\ell a}=|g_a^\\ell\\rangle\\langle g_a^\\ell|,\\qquad |\\langle g_a^\\ell,g_b^k\\rangle|^2=\\frac{1}{d}\\quad(\\ell\\ne k).\n$$\n\nFor the chosen families on $A$ and $B$, form the rectangular joint-outcome tables\n$$\nP_{ij}=\\operatorname{tr}\\bigl(\\rho_{AB}(E_i^A\\otimes E_j^B)\\bigr),\\qquad Q_{(\\ell,a),(k,b)}=\\operatorname{tr}\\bigl(\\rho_{AB}(G_{\\ell a}^A\\otimes G_{kb}^B)\\bigr).\n$$\nHere $P$ is $d_A^2\\times d_B^2$ and $Q$ is $d_A(d_A+1)\\times d_B(d_B+1)$. Each entry of $Q$ is conditional on the corresponding basis pair. The trace norm $\\|X\\|_{\\mathrm{tr}}$ is the sum of the singular values of $X$. Set\n$$\nK=\\sqrt{d_A(d_A+1)}\\sqrt{d_B(d_B+1)}.\n$$\n\nDoes\n$$\n\\|Q\\|_{\\mathrm{tr}}=K\\|P\\|_{\\mathrm{tr}}\n$$\nhold for every such state and every choice of the four local families?",
+      "title": "Tavakoli–Morelli Conjecture 1 on trace norms for symmetric informationally complete measurements and complete mutually unbiased bases"
+    },
+    "zh": {
+      "contribution": "目标允许双边局部维数独立取值，要求在同一双体态及任意四族局部测量上成立完整的范数等式。",
+      "credit": "Armin Tavakoli 和 Simon Morelli 于 2024 年在预印本 arXiv:2402.09972 提出猜想 1。论文的结果 3 证明了特定构造下的情形。固定版本的 TrureTuring 声明证明完整等式。",
+      "motivation": "SIC 和完备 MUB 判据使用不同的局部测量检测施密特数。猜想中的范数等式使两种检测阈值等价。",
+      "statement": "设 $d_A,d_B\\geq 2$ 为分别取值的整数，允许两者不同。设 $\\rho_{AB}\\succeq 0$ 且 $\\operatorname{tr}(\\rho_{AB})=1$，作用在 $\\mathbb C^{d_A}\\otimes\\mathbb C^{d_B}$ 上。假设每个局部维数都存在一个 SIC 和一套完备 MUB，并在两侧分别任意选取这两族测量。\n\n在维数 $d$ 中，对称信息完备（SIC）测量的 $d^2$ 个效应由单位向量 $\\psi_i$ 给出，满足\n$$\nE_i=\\frac{1}{d}|\\psi_i\\rangle\\langle\\psi_i|,\\qquad |\\langle\\psi_i,\\psi_j\\rangle|^2=\\frac{1}{d+1}\\quad(i\\ne j).\n$$\n这些效应之和为恒等算符。一套完备互无偏基（MUB）包含 $d+1$ 组标准正交基 $\\{g_a^\\ell\\}_{a=1}^d$，其秩一投影及跨基重叠满足\n$$\nG_{\\ell a}=|g_a^\\ell\\rangle\\langle g_a^\\ell|,\\qquad |\\langle g_a^\\ell,g_b^k\\rangle|^2=\\frac{1}{d}\\quad(\\ell\\ne k).\n$$\n\n用 $A$ 与 $B$ 上所选的测量构造矩形联合结果表\n$$\nP_{ij}=\\operatorname{tr}\\bigl(\\rho_{AB}(E_i^A\\otimes E_j^B)\\bigr),\\qquad Q_{(\\ell,a),(k,b)}=\\operatorname{tr}\\bigl(\\rho_{AB}(G_{\\ell a}^A\\otimes G_{kb}^B)\\bigr).\n$$\n其中 $P$ 的大小是 $d_A^2\\times d_B^2$，$Q$ 的大小是 $d_A(d_A+1)\\times d_B(d_B+1)$。$Q$ 的每一项均为在对应的基对下取得该结果的条件概率。迹范数 $\\|X\\|_{\\mathrm{tr}}$ 是矩阵 $X$ 的奇异值之和。令\n$$\nK=\\sqrt{d_A(d_A+1)}\\sqrt{d_B(d_B+1)}.\n$$\n\n对任意这样的状态和所选的四族局部测量，是否都有\n$$\n\\|Q\\|_{\\mathrm{tr}}=K\\|P\\|_{\\mathrm{tr}}\n$$\n？",
+      "title": "Tavakoli–Morelli 猜想 1：对称信息完备测量与完备互无偏基的相关矩阵迹范数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-105054-5C7F-TavakoliMorelliSICMUBTraceNormEquality",
+  "review_scope": {
+    "boundary_cases": "The dimensions may agree or differ. Pure and mixed states are both included. The stated SIC and MUB conventions apply in dimensions at least two.",
+    "correspondence": {
+      "conclusion": "The MUB table trace norm equals the SIC table trace norm multiplied by √(d_A(d_A+1))√(d_B(d_B+1)).",
+      "correspondence": "The Kronecker-product formulas implement the original outcome probabilities. The real trace of the positive square root of Aᴴ A gives the rectangular trace norm, and positive scaling yields equivalence of the two tests.",
+      "definitions": "The target models SIC effects and complete-MUB projectors on finite-dimensional complex Hilbert spaces, their two rectangular Born-rule tables, and the sum of singular values.",
+      "hypotheses": "Independent local dimensions at least two, a bipartite density matrix, and a SIC and a complete MUB family on each local space.",
+      "reviewer": "site-review-pgn06i08wFKEtz72iV4HK3voE2-AG16mNVbKT95kR4g",
+      "scope": "The whole numbered Conjecture 1. Conjectures 2 and 3 ask for different bounds in §V. Appendix B gives a local-measurement counterexample to monotonicity across the input state and its post-measurement branches.",
+      "source_statement": "Conjecture 1 in arXiv:2402.09972v2, §III.D, p. 6, with §II.B and Eqs. (8), (9), (18), and (19)."
+    },
+    "dependencies": "The frozen target imports Mathlib.Analysis.Matrix.Order and Mathlib.LinearAlgebra.Matrix.Kronecker.",
+    "domains": "Finite complex matrix spaces indexed by Fin d_A × Fin d_B for the state and by local outcome or basis-outcome labels for the tables.",
+    "nonvacuity": "The tetrahedral SIC and the three Pauli eigenbases on each qubit, together with any two-qubit density matrix, give admissible data.",
+    "preparer": "site-publication-9cacb9d27de188f79917d0767d78664f11dac719",
+    "reviewer": "site-review-pgn06i08wFKEtz72iV4HK3voE2-AG16mNVbKT95kR4g",
+    "source_sha256": "670a1eabc10308067db848d2801fbba6c856073e0df96b4f45a787b44ddbe43c",
+    "target_digest": "2c79d83291b0b539d1f0e4bb80fc3b05be54b363ae88999c91be06215f2e3721"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Armin Tavakoli",
+      "Simon Morelli"
+    ],
+    "locator": "Section III.D, Conjecture 1, printed and PDF p. 6.",
+    "path": "README.md",
+    "prior_credit": "Tavakoli and Morelli state Conjecture 1, prove Results 1 and 2, and prove the construction-dependent equivalence in Result 3. They report numerical checks in prime dimensions below 20. Their Appendix B gives a local-operation counterexample to monotonicity of the scaled norm. The TrureTuring development at commit 319003fd4fb142c40fd66dcc33ac1295944461b1 proves the conjectured equality for arbitrary states and measurement choices with independent local dimensions at least two, in D5.S3.QuantumBounds.SicMubCorrelationTraceNormEquality.result.",
+    "revision": "9cacb9d27de188f79917d0767d78664f11dac719",
+    "sha256": "670a1eabc10308067db848d2801fbba6c856073e0df96b4f45a787b44ddbe43c"
+  },
+  "source_digest": "670a1eabc10308067db848d2801fbba6c856073e0df96b4f45a787b44ddbe43c",
+  "sources": {
+    "README.md": {
+      "sha256": "670a1eabc10308067db848d2801fbba6c856073e0df96b4f45a787b44ddbe43c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Order\nimport Mathlib.LinearAlgebra.Matrix.Kronecker\n\nopen Matrix\nopen scoped ComplexOrder Kronecker MatrixOrder\n\n/-- The unit vectors of a SIC measurement in local dimension d. -/\ndef L4HSicMubSICFamily (d : ℕ) :=\n  {ψ : Fin (d * d) → Fin d → ℂ //\n    (∀ i, star (ψ i) ⬝ᵥ ψ i = 1) ∧\n      ∀ i j, i ≠ j → ‖star (ψ i) ⬝ᵥ ψ j‖ ^ 2 = 1 / ((d : ℝ) + 1)}\n\n/-- A complete family of mutually unbiased orthonormal bases, stored by columns. -/\ndef L4HSicMubCompleteMUB (d : ℕ) :=\n  {U : Fin (d + 1) → Matrix.unitaryGroup (Fin d) ℂ //\n    ∀ l k, l ≠ k → ∀ a b,\n      ‖((U l).valᴴ * (U k).val) a b‖ ^ 2 = 1 / (d : ℝ)}\n\nnoncomputable def L4HSicMubSICEffect {d : ℕ}\n    (S : L4HSicMubSICFamily d) (i : Fin (d * d)) : Matrix (Fin d) (Fin d) ℂ :=\n  ((d : ℂ)⁻¹) • vecMulVec (S.val i) (star (S.val i))\n\ndef L4HSicMubMUBProjector {d : ℕ}\n    (M : L4HSicMubCompleteMUB d) (p : Fin (d + 1) × Fin d) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  let v : Fin d → ℂ := fun i => (M.val p.1).val i p.2\n  vecMulVec v (star v)\n\n/-- The joint outcome table for the two local SIC measurements. -/\nnoncomputable def L4HSicMubSICCorrelation {dA dB : ℕ}\n    (ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ)\n    (SA : L4HSicMubSICFamily dA) (SB : L4HSicMubSICFamily dB) :\n    Matrix (Fin (dA * dA)) (Fin (dB * dB)) ℂ :=\n  of fun i j => (ρ * (L4HSicMubSICEffect SA i ⊗ₖ L4HSicMubSICEffect SB j)).trace\n\n/-- The joint outcome table indexed on each side by basis and outcome. -/\ndef L4HSicMubMUBCorrelation {dA dB : ℕ}\n    (ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ)\n    (MA : L4HSicMubCompleteMUB dA) (MB : L4HSicMubCompleteMUB dB) :\n    Matrix (Fin (dA + 1) × Fin dA) (Fin (dB + 1) × Fin dB) ℂ :=\n  of fun p q => (ρ * (L4HSicMubMUBProjector MA p ⊗ₖ L4HSicMubMUBProjector MB q)).trace\n\n/-- The sum of the singular values of a rectangular complex matrix. -/\nnoncomputable def L4HSicMubTraceNorm {m n : Type} [Fintype m] [Fintype n] [DecidableEq n]\n    (A : Matrix m n ℂ) : ℝ :=\n  (CFC.sqrt (Aᴴ * A)).trace.re\n\ndef wishpool_target_prop : Prop :=\n  ∀ (dA dB : ℕ), 2 ≤ dA → 2 ≤ dB →\n    ∀ (SA : L4HSicMubSICFamily dA) (SB : L4HSicMubSICFamily dB)\n      (MA : L4HSicMubCompleteMUB dA) (MB : L4HSicMubCompleteMUB dB)\n      (ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ),\n      ρ.PosSemidef → ρ.trace = 1 →\n        L4HSicMubTraceNorm (L4HSicMubMUBCorrelation ρ MA MB) =\n          Real.sqrt (dA * (dA + 1)) * Real.sqrt (dB * (dB + 1)) *\n            L4HSicMubTraceNorm (L4HSicMubSICCorrelation ρ SA SB)\n",
+    "state": "preparing",
+    "target_digest": "2c79d83291b0b539d1f0e4bb80fc3b05be54b363ae88999c91be06215f2e3721"
+  },
+  "target_id": "proposition"
+}
